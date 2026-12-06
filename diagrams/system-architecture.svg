@@ -1,0 +1,95 @@
+<svg viewBox="0 0 680 640" width="100%" xmlns="http://www.w3.org/2000/svg">
+<title>SalonQueue system architecture</title>
+<desc>Three-tier architecture: Flutter client, Laravel and Node.js services, MySQL Redis Firebase data layer</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<text x="40" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#26215C">Client</text>
+<g>
+<rect x="40" y="40" width="190" height="60" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="135" y="62" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#26215C">Flutter app</text>
+<text x="135" y="82" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#534AB7">Riverpod · GoRouter</text>
+</g>
+<g>
+<rect x="250" y="40" width="190" height="60" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="345" y="62" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#26215C">Shop dashboard</text>
+<text x="345" y="82" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#534AB7">reports · analytics</text>
+</g>
+<g>
+<rect x="460" y="40" width="180" height="60" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="550" y="62" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#26215C">QR check-in</text>
+<text x="550" y="82" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#534AB7">mobile scanner</text>
+</g>
+
+<line x1="135" y1="100" x2="135" y2="128" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="345" y1="100" x2="345" y2="128" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="550" y1="100" x2="550" y2="128" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<text x="40" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0C447C">Backend</text>
+<rect x="40" y="162" width="300" height="150" rx="14" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+<text x="52" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0C447C">Laravel (REST API)</text>
+<text x="52" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#185FA5">Sanctum auth</text>
+<text x="52" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#185FA5">Slot booking (cells)</text>
+<text x="52" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#185FA5">Pricing · subscriptions</text>
+<text x="52" y="258" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#185FA5">No-show job</text>
+<text x="52" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#185FA5">Reports · admin</text>
+
+<rect x="360" y="162" width="280" height="150" rx="14" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+<text x="372" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0C447C">Node.js (realtime)</text>
+<text x="372" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#185FA5">Socket.io rooms</text>
+<text x="372" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#185FA5">Live headcount</text>
+<text x="372" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#185FA5">Queue events</text>
+<text x="372" y="258" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#185FA5">FCM push</text>
+
+<line x1="190" y1="312" x2="190" y2="344" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="500" y1="312" x2="500" y2="344" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<text x="40" y="366" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0F6E56">Data</text>
+<g>
+<rect x="40" y="378" width="130" height="56" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="105" y="398" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#04342C">MySQL</text>
+<text x="105" y="418" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0F6E56">relational</text>
+</g>
+<g>
+<rect x="190" y="378" width="130" height="56" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="255" y="398" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#04342C">Redis</text>
+<text x="255" y="418" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0F6E56">locks · cache</text>
+</g>
+<g>
+<rect x="340" y="378" width="130" height="56" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="405" y="398" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#04342C">Firebase</text>
+<text x="405" y="418" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0F6E56">FCM · auth</text>
+</g>
+<g>
+<rect x="490" y="378" width="150" height="56" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="565" y="398" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#04342C">bKash / Nagad</text>
+<text x="565" y="418" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0F6E56">payment</text>
+</g>
+
+<text x="40" y="468" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#993C1D">Concurrency guard</text>
+<g>
+<rect x="40" y="480" width="180" height="44" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/>
+<text x="130" y="502" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#712B13">1 · Redis lock</text>
+</g>
+<g>
+<rect x="240" y="480" width="180" height="44" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/>
+<text x="330" y="502" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#712B13">2 · Row lock</text>
+</g>
+<g>
+<rect x="440" y="480" width="200" height="44" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/>
+<text x="540" y="502" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#712B13">3 · Unique cell constraint</text>
+</g>
+
+<text x="40" y="560" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#993556">Discount engine</text>
+<g>
+<rect x="40" y="572" width="290" height="44" rx="8" fill="#FBEAF0" stroke="#D4537E" stroke-width="1"/>
+<text x="185" y="594" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#72243E">Subscription % off → saving tokens</text>
+</g>
+<g>
+<rect x="350" y="572" width="290" height="44" rx="8" fill="#FBEAF0" stroke="#D4537E" stroke-width="1"/>
+<text x="495" y="594" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#72243E">Atomic transaction · no double-spend</text>
+</g>
+</svg>

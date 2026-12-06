@@ -1,0 +1,27 @@
+# No source code is shared in this portfolio repository.
+# These patterns are a safety net — nothing here should ever be committed.
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Build / tooling (in case any slips in)
+node_modules/
+vendor/
+build/
+dist/
+.dart_tool/
+.packages
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Generated / intermediate
+*.g.dart
